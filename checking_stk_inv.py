@@ -36,7 +36,7 @@ class spect_check():
     Parameters:
     1. cube_obs: Spectropolarimetric observations (Stokes vector, H, W, Wavelenght)
     """
-    def __init__(self, cube_obs, header_pos, filename, contour_image=None, levels=None):
+    def __init__(self, cube_obs, header_pos, filename, contour_image=None, levels=None, sit_stare=False):
 
         self.cube_obs = np.array(cube_obs)
         self.stokes_fov_avg = np.nanmean(self.cube_obs, axis=(1,2))
@@ -46,8 +46,13 @@ class spect_check():
         self.levels = levels
         self.filename = filename
 
-        self.slit_scale=header_pos["CDELT2"]
-        self.scan_scale=header_pos["STEP_X"]
+        if sit_stare == False:
+            self.slit_scale=header_pos["CDELT2"]
+            self.scan_scale=header_pos["STEP_X"]
+        else:
+            self.slit_scale=1
+            self.scan_scale=1
+        
     
     def set_parameters(self, scan_pos, lam=None, cont_value=1):
         self.scan_pos = scan_pos
