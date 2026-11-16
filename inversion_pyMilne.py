@@ -8,11 +8,6 @@ sys.path.append("../pyMilne")
 import MilneEddington as ME
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
-# Ensure path to pyMilne repository
-sys.path.append("../pyMilne")
-import MilneEddington as ME
-
-
 # 1. Update the Worker Initialization
 def initialize_worker(regions_config, line_ids, precision='float32'):
     """
@@ -60,7 +55,6 @@ def invert_spatial_batch(batch_indices, stokes_batch, initial_guess_1d):
         # Prints which batch of indices encountered an issue without killing execution silently
         print(f"Error processing batch starting at index {batch_indices[0]}: {str(e)}")
         raise e
-
 
 # 3. Process a FITS data cube with parallelized Milne-Eddington inversion
 def process_fits_cube(fits_path, out_path, wavelength, lines, initial_guess=None, psf=None, N_WORKERS=4, BATCH_SIZE=500):
