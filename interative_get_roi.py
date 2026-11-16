@@ -114,6 +114,75 @@ def line_core_selector(f):
     # 4. Retornamos las variables locales limpiamente al final de la función
     return r['c_wrg'], r['line_center_b1'], r['l1wrg']
 
+def multi_line_core_selector(f):
+    r = { 'c_wrgs': [],       # List of [xmin, xmax] for each line
+        'line_centers': [], # List of calculated center X positions
+        'lrg': None         # Shared or last vertical range [ymin, ymax]
+    }
+
+    fig, ax = plt.subplots(figsize=(10, 10))
+    ax.imshow(f, cmap='gray', origin='lower')
+    ax.set_title(
+        "MULTI-LINE Selector:\n"
+        "• Left click/drag: Select horizontal range for a line core.\n"
+        "• Right click/drag: Select vertical tracking range (ymin, ymax).\n"
+        "• Press ESC to reset current, Close window when done."
+    )
+    plt.draw()
+    print(">> Instructions: Select multiple lines using left-click for X ranges and right-click for Y range.")
+
+    # Temporary holding variables for the active pair before finalizing
+    temp_x_range = None
+    temp_center = None
+
+    def on_select_horizontal(xmin, xmax):
+        nonlocal temp_x_range, temp_center
+        temp_x_range = [int(xmin), int(xmax)]
+        temp_center = int(np.mean(temp_x_range))
+        print(f">> Line core candidate saved at X center: {temp_center} (Range: {temp_x_range})")
+        
+        # If we already have a vertical range, package this line officially
+        if r['lrg'] is not None and temp_center not in r['line_centers']:
+            r['c_wrgs'].append(temp_x_range)
+            r['line_centers'].append(temp_center)
+            print(f">> Line successfully added! Total lines registered: {len(r['line_centers'])}")
+
+    def on_select_vertical(ymin, ymax):
+        nonlocal temp_x_range, temp_center
+        r['lrg'] = [int(ymin), int(ymax)]
+        print(f">> Vertical tracking height saved: {r['lrg']}")
+        
+        # If we have a pending horizontal line selection, package it officially now
+        if temp_center is not None and temp_center not in r['line_centers']:
+            r['c_wrgs'].append(temp_x_range)
+            r['line_centers'].append(temp_center)
+            print(f">> Line successfully added! Total lines registered: {len(r['line_centers'])}")
+
+    def on_key_press(event):
+        nonlocal temp_x_range, temp_center
+        if event.key == 'escape':
+            temp_x_range = None
+            temp_center = None
+            
+            # Clear shaded selectors from screen
+            span_x.clear()
+            span_y.clear()
+            
+            ax.set_title("MULTI-LINE Selector:\n[RESET] Current selection cleared. Select new lines.")
+            fig.canvas.draw_idle()
+            print("\n>> [RESET] Current temporary selection erased.")
+
+    span_x = SpanSelector(ax, on_select_horizontal, 'horizontal', button=1, useblit=True, props=dict(alpha=0.2, facecolor='green'))
+    span_y = SpanSelector(ax, on_select_vertical, 'vertical', button=3, useblit=True, props=dict(alpha=0.2, facecolor='blue'))
+
+    fig.canvas.mpl_connect('key_press_event', on_key_press)
+
+    # Block execution until user closes the matplotlib window
+    plt.show(block=True) 
+    
+    # Return lists of line centers and the bounding vertical region
+    return r['c_wrgs'], r['line_centers'], r['lrg']    
+
 class rectangle_selector:
     def __init__(self, img):
         self.xmin = None
@@ -234,12 +303,14 @@ def get_roi(flat_data, no_pol=False):
         # =========================================================================
         # STEP 2: Beam 1 (Top Field) Line Core Selection (c1wrg, l1wrg)
         # =========================================================================
-        c1wrg, line_center_b1, l1wrg = line_core_selector(f1)
-#   
+        #c1wrg, line_center_b1, l1wrg = line_core_selector(f1)
+        c1wrg, line_center_b1, l1wrg = multi_line_core_selector(f1)
+
         # =========================================================================
         # STEP 3: Beam 2 (Bottom Field) Line Core Selection (c2wrg, l2wrg)
         # =========================================================================
-        c2wrg, line_center_b2, l2wrg = line_core_selector(f2)
+        #c2wrg, line_center_b2, l2wrg = line_core_selector(f2)
+        c2wrg, line_center_b2, l2wrg = multi_line_core_selector(f2)
 
         #=========================================================================
         #STEP 4: Define Final Spatial ROI Crop Box 1 (crg1, lrg1)
