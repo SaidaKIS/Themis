@@ -338,12 +338,6 @@ def visualize_scan_polarization(filepath, scan_number=0, dark_filepath=None):
                     transform=ax.transAxes, fontsize=9, verticalalignment='top',
                     bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8))
         
-        # Add colorbar
-        cbar = plt.colorbar(im, ax=axes, orientation='horizontal', pad=0.1, aspect=30)
-        cbar.set_label('Intensity (ADU)', fontsize=11)
-        
-        plt.tight_layout()
-        
         # Save with scan number in filename
         output_file = os.path.join(os.path.dirname(filepath), f'scan_{scan_number:03d}_polarization_check.png')
         plt.savefig(output_file, dpi=100, bbox_inches='tight')
