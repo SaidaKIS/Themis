@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import glob
 import sys
 import os
-sys.path.append("../pyMilne")
+sys.path.append("../../pyMilne")
 import MilneEddington as ME
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from astropy.coordinates import SkyCoord

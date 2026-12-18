@@ -303,14 +303,14 @@ def get_roi(flat_data, no_pol=False):
         # =========================================================================
         # STEP 2: Beam 1 (Top Field) Line Core Selection (c1wrg, l1wrg)
         # =========================================================================
-        #c1wrg, line_center_b1, l1wrg = line_core_selector(f1)
-        c1wrg, line_center_b1, l1wrg = multi_line_core_selector(f1)
+        c1wrg, line_center_b1, l1wrg = line_core_selector(f1)
+        #c1wrg, line_center_b1, l1wrg = multi_line_core_selector(f1)
 
         # =========================================================================
         # STEP 3: Beam 2 (Bottom Field) Line Core Selection (c2wrg, l2wrg)
         # =========================================================================
-        #c2wrg, line_center_b2, l2wrg = line_core_selector(f2)
-        c2wrg, line_center_b2, l2wrg = multi_line_core_selector(f2)
+        c2wrg, line_center_b2, l2wrg = line_core_selector(f2)
+        #c2wrg, line_center_b2, l2wrg = multi_line_core_selector(f2)
 
         #=========================================================================
         #STEP 4: Define Final Spatial ROI Crop Box 1 (crg1, lrg1)
