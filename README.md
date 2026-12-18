@@ -72,4 +72,4 @@ If you use this pipeline to calibrate MTR2 observations in a publication, presen
 If you modified any part of the pipeline, please briefly state the changes made (e.g., modified demodulation matrix, flat-fielding, or wavelength calibration steps).
 
 ### Acknowledgements
-This work is based on observations collected with the MTR2 spectropolarimeter at the THEMIS solar telescope (Tenerife, Spain). We gratefully acknowledge the support of the French Agence Nationale pour la Recherche (ANR) thought the JET2SB project funding, the THEMIS operations and technical staff, and open-source tools: [Astropy, NumPy, SciPy], used under their respective licenses.
+This work is based on observations collected with the MTR2 spectropolarimeter at the THEMIS solar telescope (Tenerife, Spain). We gratefully acknowledge the support of the [French Agence Nationale pour la Recherche (ANR)](https://anr.fr/en/) thought the [JET2SB](https://www.themis.iac.es/doku.php?id=technical:projects:jet2sb) project funding, the THEMIS operations and technical staff, and open-source tools: [Astropy, NumPy, SciPy], used under their respective licenses.
