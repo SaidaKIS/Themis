@@ -55,7 +55,7 @@ You can inspect several files at once by providing a file path using '\*' as a r
 ## Copyright, License & Acknowledgements
 
 ### Copyright
-© 2026 Themis Solar Telescope - FSLAC/CNRS. This software pipeline for calibrating spectropolarimetric observations obtained with the MTR2 spectropolarimeter of the THEMIS solar telescope is maintained by S. Diaz Castillo of FSLAC/Themis team.
+© 2026 CNRS-THEMIS. This software pipeline for calibrating spectropolarimetric observations obtained with the MTR2 spectropolarimeter of the THEMIS solar telescope is the property of CNRS and is maintained by S. Díaz Castillo of FSLAC/Themis team.
 
 ### License
 This software pipeline and its accompanying documentation are licensed under the
@@ -67,9 +67,9 @@ You are free to share, copy, redistribute, and adapt the pipeline for any purpos
 
 If you use this pipeline to calibrate MTR2 observations in a publication, presentation, or data release, please include the following attribution:
 
-> Calibration of the THEMIS/MTR2 spectropolarimetric observations was performed using *pyThemis* pipeline developed by S. Diaz Castillo of the Themis Team (2026), available at [https://github.com/SaidaKIS/Themis/tree/master], licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+> Calibration of the THEMIS/MTR2 spectropolarimetric observations was performed using *pyThemis* pipeline (2026) developed by S. Díaz Castillo (FSLAC, CNRS, IAC), build on earlier routines developed by B. Gelly (FSLAC, CNRS, IAC), and is available at [https://github.com/SaidaKIS/Themis/tree/master].
 
 If you modified any part of the pipeline, please briefly state the changes made (e.g., modified demodulation matrix, flat-fielding, or wavelength calibration steps).
 
 ### Acknowledgements
-This work is based on observations collected with the MTR2 spectropolarimeter at the THEMIS solar telescope (Tenerife, Spain). We gratefully acknowledge the support of the [French Agence Nationale pour la Recherche (ANR)](https://anr.fr/en/) thought the [JET2SB](https://www.themis.iac.es/doku.php?id=technical:projects:jet2sb) project funding, the THEMIS operations and technical staff, and open-source tools: [Astropy, NumPy, SciPy], used under their respective licenses.
+This work is based on observations collected with the MTR2 spectropolarimeter at the THEMIS solar telescope (Tenerife, Spain) and builds on routines originally developed by Bernard Gelly and the THEMIS team. We gratefully acknowledge the support of the [French Agence Nationale pour la Recherche (ANR)](https://anr.fr/en/) thought the [JET2SB](https://www.themis.iac.es/doku.php?id=technical:projects:jet2sb) project funding, the THEMIS operations and technical staff, and open-source tools: [Python, Astropy, NumPy, SciPy], used under their respective licenses.
