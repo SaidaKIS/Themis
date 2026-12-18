@@ -27,7 +27,7 @@ In the polarimetry mode, the script computes the alignment and scale factor of b
 
 ![Example of a Stokes profiles](README_img/Fig3_1.png)
 
-A new FITS file will be created, namely stk_*name of the original file*..fits, and saved in the save path. Use this FITS file for the next calibration step.
+A new FITS file will be created, namely stk_*name of the original file*.fits, and saved in the save path. Use this FITS file for the next calibration step.
 
 You can calibrate several files at once by providing a file path using '\*' as a regular expression; for example, /home/MTR2/t0\*_b0505_\*_sp_b3.fits will process all sequences matching the expression.
 
@@ -39,7 +39,7 @@ Second, run `python wl_cal_v2.py` and follow the prompts to provide the FITS fil
 ![Selection of spectral range](README_img/Fig5_movie.gif)
 ![Comparison plot](README_img/Fig6.png)
 
-A new FITS file will be created, namely stk_*name of the original file*__max_norm_wl_calibrated.fits, which you should use for checking.
+A new FITS file will be created, namely stk_*name of the original file*_max_norm_wl_calibrated.fits, which you should use for checking.
 
 You can calibrate several files at once by providing a file path using '\*' as a regular expression; for example, /home/MTR2/t0\*_b0505_\*_sp_b3\*.fts will process all sequences matching the expression.
 
@@ -50,3 +50,26 @@ You can inspect the final calibrated files by running `python checking_stk_inv.p
 ![Interactive inspection](README_img/Fig7_movie.gif)
 
 You can inspect several files at once by providing a file path using '\*' as a regular expression. Two buttons will appear to navigate between the files. To fix a spectral position, click it with the left mouse button; to release it, click it with the right mouse button.
+
+
+## Copyright, License & Acknowledgements
+
+### Copyright
+© 2026 Themis Solar Telescope - FSLAC/CNRS. This software pipeline for calibrating spectropolarimetric observations obtained with the MTR2 spectropolarimeter of the THEMIS solar telescope is maintained by S. Diaz Castillo of FSLAC/Themis team.
+
+### License
+This software pipeline and its accompanying documentation are licensed under the
+[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+You are free to share, copy, redistribute, and adapt the pipeline for any purpose—including scientific and commercial use—provided. This pipeline is provided "as is", without warranty of any kind, express or implied, regarding the accuracy or fitness of calibrated data products for a particular scientific purpose.
+
+### How to Acknowledge & Cite This Pipeline
+
+If you use this pipeline to calibrate MTR2 observations in a publication, presentation, or data release, please include the following attribution:
+
+> Calibration of the THEMIS/MTR2 spectropolarimetric observations was performed using *pyThemis* pipeline developed by S. Diaz Castillo of the Themis Team (2026), available at [https://github.com/SaidaKIS/Themis/tree/master], licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+If you modified any part of the pipeline, please briefly state the changes made (e.g., modified demodulation matrix, flat-fielding, or wavelength calibration steps).
+
+### Acknowledgements
+This work is based on observations collected with the MTR2 spectropolarimeter at the THEMIS solar telescope (Tenerife, Spain). We gratefully acknowledge the support of the French Agence Nationale pour la Recherche (ANR) thought the JET2SB project funding, the THEMIS operations and technical staff, and open-source tools: [Astropy, NumPy, SciPy], used under their respective licenses.
